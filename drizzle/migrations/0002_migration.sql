@@ -1,0 +1,3 @@
+DROP POLICY "Owners upload videos" ON storage.objects;
+CREATE POLICY "Owners upload videos" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'videos' AND (storage.foldername(name))[1] = (select auth.uid())::text AND EXISTS (SELECT 1 FROM public.videos v WHERE v.storage_path = storage.objects.name AND v.owner_id = (select auth.uid())));
+REVOKE ALL ON FUNCTION public.require_video_removal() FROM authenticated;

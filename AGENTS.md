@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## VideoFlow architecture
+- Use TanStack Start route files for each page and authenticated server functions for direct video imports; this keeps private operations verified server-side.
+- Keep validation and platform detection in src/lib/video.ts and tests in src/test; both client and server share the access rules.
+- Use private Cloud Storage and owner-scoped videos rows with anonymous guest sessions; no video content or history is persisted in browser storage.
+- Demo records remain client-side and explicitly labeled, with no download controls; examples must never be mistaken for real files.
+- Direct imports use a strict HTTPS hostname allowlist, reject redirects and enforce a streamed 20 MB cap; arbitrary remote fetching is not permitted.
+- Administration is an explicitly public demonstration only until an authenticated administrator is defined; no private aggregate data is exposed there.
