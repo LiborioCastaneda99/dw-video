@@ -24,3 +24,14 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Video Extractor Microservice (`yt-dlp` + `ffmpeg`)
+
+Social video downloads (Facebook, Instagram, TikTok, YouTube) use the self-hosted extraction microservice in [`extractor/`](./extractor/README.md), ready to deploy on **Railway**, **Render**, or **Docker**.
+
+Configure these server-side environment variables (in Lovable Secrets or your local `.env`):
+
+```env
+EXTRACTOR_API_URL=https://your-extractor-service.up.railway.app
+EXTRACTOR_API_KEY=your-shared-secret-key
+```

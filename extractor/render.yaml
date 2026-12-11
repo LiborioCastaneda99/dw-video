@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: videoflow-extractor
+    runtime: docker
+    rootDir: extractor
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: EXTRACTOR_API_KEY
+        generateValue: true
+      - key: EXTRACTOR_SIGNING_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: MAX_DOWNLOAD_MB
+        value: "250"

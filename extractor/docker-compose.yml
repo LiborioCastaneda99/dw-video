@@ -1,0 +1,12 @@
+services:
+  extractor:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - EXTRACTOR_API_KEY=${EXTRACTOR_API_KEY:-dev-local-key}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-http://localhost:8000}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-*}
+      - MAX_DOWNLOAD_MB=${MAX_DOWNLOAD_MB:-250}
+    restart: unless-stopped

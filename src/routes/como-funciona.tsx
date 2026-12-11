@@ -1,6 +1,67 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, Clipboard, Download, ShieldCheck, Sparkles } from 'lucide-react';
-import { Layout } from '@/components/layout';
-import { metadata } from '@/lib/video';
-export const Route = createFileRoute('/como-funciona')({ head: () => metadata('Cómo funciona', 'Descubre cómo gestionar archivos propios y enlaces autorizados en VideoFlow.'), component: How });
-function How() { return <Layout active="Cómo funciona"><main className="inner-page container"><span className="section-kicker">SIN COMPLICACIONES</span><h1>Tu video. Tres pasos. Listo.</h1><p className="page-subtitle">Una forma más sencilla y responsable de gestionar tu contenido.</p><div className="guide-grid">{[{ Icon: Clipboard, title: '1. Elige tu fuente', text: 'Pega un enlace HTTPS o selecciona Subir mi video. Aceptamos archivos MP4, WEBM y MOV de hasta 50 MB.' }, { Icon: Sparkles, title: '2. Verificamos el acceso', text: 'Para enlaces directos confirmamos el tipo y tamaño reales. Las redes sociales se identifican, pero no se descargan sin permisos e integración oficial.' }, { Icon: Download, title: '3. Guarda y descarga', text: 'Tu archivo se guarda de forma privada. Puedes verlo y volver a descargarlo desde el historial mientras conserves tu sesión.' }].map(({ Icon, title, text }) => <article className="guide-card" key={title}><div className="benefit-icon"><Icon size={25}/></div><h2>{title}</h2><p>{text}</p></article>)}</div><div className="info-banner"><ShieldCheck size={22}/><div><strong>La autorización es lo primero</strong><p>Confirmar que tienes permiso no evita las restricciones de una plataforma. Nunca eludimos DRM, autenticación ni controles de acceso.</p></div></div><Link to="/" className="primary-button">Empezar ahora <ArrowRight size={17}/></Link></main></Layout>; }
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Clipboard, Download, ShieldCheck, Sparkles } from "lucide-react";
+import { Layout } from "@/components/layout";
+import { metadata } from "@/lib/video";
+
+export const Route = createFileRoute("/como-funciona")({
+  head: () =>
+    metadata(
+      "Cómo funciona",
+      "Descubre cómo descargar videos públicos de Facebook, Instagram, TikTok y YouTube o gestionar archivos propios en VideoFlow.",
+    ),
+  component: How,
+});
+
+function How() {
+  return (
+    <Layout active="Cómo funciona">
+      <main className="inner-page container">
+        <span className="section-kicker">SIN COMPLICACIONES</span>
+        <h1>Tu video. Tres pasos. Listo.</h1>
+        <p className="page-subtitle">
+          Una forma más sencilla y rápida de descargar y gestionar tus videos.
+        </p>
+        <div className="guide-grid">
+          {[
+            {
+              Icon: Clipboard,
+              title: "1. Pega tu enlace o sube un archivo",
+              text: "Introduce un enlace público de Facebook (Videos, Reels, Watch, fb.watch), Instagram, TikTok o YouTube, o sube un MP4, WEBM o MOV propio.",
+            },
+            {
+              Icon: Sparkles,
+              title: "2. Extraemos las calidades disponibles",
+              text: "Nuestro servidor extractor con yt-dlp y ffmpeg analiza el enlace y prepara las resoluciones disponibles (Full HD, HD, SD o solo audio) con miniatura y vista previa.",
+            },
+            {
+              Icon: Download,
+              title: "3. Descarga directa o guarda en tu historial",
+              text: "Descarga el archivo directamente a tu dispositivo con un clic o guarda una copia privada (hasta 20 MB) en tu historial de VideoFlow.",
+            },
+          ].map(({ Icon, title, text }) => (
+            <article className="guide-card" key={title}>
+              <div className="benefit-icon">
+                <Icon size={25} />
+              </div>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="info-banner">
+          <ShieldCheck size={22} />
+          <div>
+            <strong>Solo contenido público y autorizado</strong>
+            <p>
+              VideoFlow únicamente procesa videos públicos accesibles sin autenticación. Nunca
+              eludimos inicios de sesión, privacidad de cuentas, captchas ni protección DRM.
+            </p>
+          </div>
+        </div>
+        <Link to="/" className="primary-button">
+          Empezar ahora <ArrowRight size={17} />
+        </Link>
+      </main>
+    </Layout>
+  );
+}

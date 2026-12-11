@@ -35,4 +35,5 @@ use the editor.
 - Use private Cloud Storage and owner-scoped videos rows with anonymous guest sessions; no video content or history is persisted in browser storage.
 - Demo records remain client-side and explicitly labeled, with no download controls; examples must never be mistaken for real files.
 - Direct imports use a strict HTTPS hostname allowlist, reject redirects and enforce a streamed 20 MB cap; arbitrary remote fetching is not permitted.
+- Social video extraction (Facebook, Instagram, TikTok, YouTube) delegates exclusively to the configured `EXTRACTOR_API_URL` microservice (`extractor/` with `yt-dlp` + `ffmpeg`) authenticated via server-side `EXTRACTOR_API_KEY`, validating that all returned download/preview/thumbnail URLs match the extractor origin.
 - Administration is an explicitly public demonstration only until an authenticated administrator is defined; no private aggregate data is exposed there.
